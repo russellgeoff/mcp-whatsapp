@@ -4,7 +4,7 @@ This fork builds an image of [Sealjay/mcp-whatsapp](https://github.com/Sealjay/m
 that can only **read** WhatsApp. It is used as a Claude connector on a home NAS.
 
 What differs from upstream (the `readonly` branch: tag `v0.6.0` plus the changes
-below, with upstream tag `v0.7.2` merged in on 2026-11-15):
+below, with upstream tags `v0.7.2` merged in on 2026-11-15 and `v0.9.0` on 2026-12-11):
 
 - `internal/mcp/readonly.go` — after the tools are registered, every tool not
   on a short allowlist is deleted. Exposed: `list_chats`, `get_chat`,
@@ -30,9 +30,12 @@ below, with upstream tag `v0.7.2` merged in on 2026-11-15):
   post-pairing reconnect completes, then 30 s more. Upstream exits 0.5 s after
   success, which left the phone reporting a failed link and WhatsApp removing
   the device ("device_removed") on the next connect. Still needed at v0.7.2,
-  which keeps the 0.5 s exit (its pairing fix, #77, is a different one).
-- `READONLY_VERSION` — the image tag to publish (`v0.7.2-ro1`; earlier
-  `v0.6.0-ro1`, `v0.6.0-ro2`).
+  which keeps the 0.5 s exit (its pairing fix, #77, is a different one), and
+  at v0.9.0, whose `login` still returns as soon as pairing succeeds. From
+  v0.9.0 the wait runs after upstream's `CommitPairOwner` account check, and
+  the client is reached through upstream's `waClient()`.
+- `READONLY_VERSION` — the image tag to publish (`v0.9.0-ro1`; earlier
+  `v0.6.0-ro1`, `v0.6.0-ro2`, `v0.7.2-ro1`).
 
 To update to a new upstream release: merge the new upstream tag into
 `readonly` (merging keeps the branch's history, so no force-push is needed),
